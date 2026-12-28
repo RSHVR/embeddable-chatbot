@@ -28,6 +28,9 @@
 		inputGlass = false, // Enable LiquidGlass on input (popup mode)
 	} = $props();
 
+	// The <video> element accepts only these values
+	let preloadMode = $derived(/** @type {'none' | 'metadata' | 'auto'} */ (videoPreload));
+
 	// Lazy loading for container video
 	let videoVisible = $state(false);
 	let containerRef = $state();
@@ -43,51 +46,66 @@
 	let waitingMessage = $state('');
 	let sessionId = $state("");
 
-	onMount(async () => {
-		// Generate or retrieve session ID
-		let storedSessionId = sessionStorage.getItem("chat_session_id");
-		if (!storedSessionId) {
-			storedSessionId = crypto.randomUUID();
-			sessionStorage.setItem("chat_session_id", storedSessionId);
-		}
-		sessionId = storedSessionId;
+	onMount(() => {
+		/** @type {IntersectionObserver | undefined} */
+		let observer;
+		let destroyed = false;
 
-		// Load existing chat history if loadEndpoint is provided
-		if (loadEndpoint) {
-			try {
-				const response = await fetch(loadEndpoint, {
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-					body: JSON.stringify({ sessionId: storedSessionId }),
-				});
-				if (response.ok) {
-					const data = await response.json();
-					if (data.messages && data.messages.length > 0) {
-						messages = data.messages;
+		async function init() {
+			// Generate or retrieve session ID
+			let storedSessionId = sessionStorage.getItem("chat_session_id");
+			if (!storedSessionId) {
+				storedSessionId = crypto.randomUUID();
+				sessionStorage.setItem("chat_session_id", storedSessionId);
+			}
+			sessionId = storedSessionId;
+
+			// Load existing chat history if loadEndpoint is provided
+			if (loadEndpoint) {
+				try {
+					const response = await fetch(loadEndpoint, {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({ sessionId: storedSessionId }),
+					});
+					if (response.ok) {
+						const data = await response.json();
+						if (data.messages && data.messages.length > 0) {
+							messages = data.messages;
+						}
 					}
+				} catch (error) {
+					console.error("Error loading chat history:", error);
 				}
-			} catch (error) {
-				console.error("Error loading chat history:", error);
+			}
+
+			// The component can unmount while the history request is in flight
+			if (destroyed) return;
+
+			// Lazy load video when container becomes visible (container mode only)
+			if (mode === "container" && containerRef) {
+				observer = new IntersectionObserver(
+					([entry]) => {
+						if (entry.isIntersecting) {
+							videoVisible = true;
+							observer?.disconnect();
+						}
+					},
+					{ threshold: 0.1 },
+				);
+				observer.observe(containerRef);
 			}
 		}
 
-		// Lazy load video when container becomes visible (container mode only)
-		if (mode === "container" && containerRef) {
-			const observer = new IntersectionObserver(
-				([entry]) => {
-					if (entry.isIntersecting) {
-						videoVisible = true;
-						observer.disconnect();
-					}
-				},
-				{ threshold: 0.1 },
-			);
-			observer.observe(containerRef);
+		init();
 
-			return () => observer.disconnect();
-		}
+		return () => {
+			destroyed = true;
+			observer?.disconnect();
+		};
 	});
 
+	/** @param {string} text */
 	async function handleSend(text) {
 		// Add user message
 		messages = [...messages, { sender: "user", text }];
@@ -181,7 +199,7 @@
 					muted
 					loop
 					playsinline
-					preload={videoPreload}
+					preload={preloadMode}
 					poster={videoPoster || undefined}
 				>
 					{#if videoSrc.endsWith(".mp4")}

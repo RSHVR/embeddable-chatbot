@@ -1,5 +1,5 @@
 <script>
-	import ChatPopup from '$lib/components/ChatPopup.svelte';
+	import ChatPopup from '#lib/components/ChatPopup.svelte';
 </script>
 
 <div class="demo-page">

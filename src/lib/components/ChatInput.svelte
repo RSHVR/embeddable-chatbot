@@ -39,6 +39,7 @@
 		wasDisabled = disabled;
 	});
 
+	/** @param {Event} e */
 	function handleSubmit(e) {
 		e.preventDefault();
 		if (inputValue.trim() && !disabled) {
@@ -47,6 +48,7 @@
 		}
 	}
 
+	/** @param {KeyboardEvent} e */
 	function handleKeydown(e) {
 		if (e.key === 'Enter' && !e.shiftKey) {
 			e.preventDefault();

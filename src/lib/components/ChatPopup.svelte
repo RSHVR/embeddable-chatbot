@@ -28,6 +28,9 @@
 		inputGlass = true, // Enable LiquidGlass on input textbox
 	} = $props();
 
+	// The <video> element accepts only these values
+	let preloadMode = $derived(/** @type {'none' | 'metadata' | 'auto'} */ (videoPreload));
+
 	let isOpen = $state(false);
 
 	// Determine if bodyBg is a video
@@ -73,7 +76,7 @@
 					muted
 					loop
 					playsinline
-					preload={videoPreload}
+					preload={preloadMode}
 					poster={videoPoster || undefined}
 				>
 					{#if bodyBg.endsWith(".mp4")}
