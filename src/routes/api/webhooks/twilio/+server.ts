@@ -51,7 +51,7 @@ export async function POST({ request, url }: RequestEvent): Promise<Response> {
 		// Validate sender is the owner
 		const ownerNumber = env.OWNER_PHONE_NUMBER || '';
 		if (ownerNumber && from !== ownerNumber) {
-			console.log(`SMS from unknown number: ${from}`);
+			console.log('Ignored an SMS from a number that is not the owner');
 			// Return 200 to Twilio but ignore the message
 			return new Response(twimlResponse('Message received'), {
 				headers: { 'Content-Type': 'text/xml' }
@@ -80,9 +80,7 @@ export async function POST({ request, url }: RequestEvent): Promise<Response> {
 		// Update with the reply
 		await smsState.updateSMSReply(pendingSMS.id, body);
 
-		console.log(
-			`SMS reply received for session ${pendingSMS.session_id}: ${body.substring(0, 50)}...`
-		);
+		console.log('SMS reply recorded');
 
 		// Return TwiML response (optional confirmation)
 		return new Response(twimlResponse('Reply received, thanks!'), {
