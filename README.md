@@ -78,7 +78,7 @@ const handler = createChatHandler({
 |--------|------|---------|-------------|
 | `apiKey` | `string` | required | Anthropic API key |
 | `systemPrompt` | `string` | Generic prompt | System prompt for Claude |
-| `model` | `string` | `claude-sonnet-4-5-20250929` | Claude model |
+| `model` | `string` | `claude-sonnet-4-6` | Claude model |
 | `maxTokens` | `number` | `1024` | Max response tokens |
 | `onSave` | `function` | - | Callback to persist chat |
 

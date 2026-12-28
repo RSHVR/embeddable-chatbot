@@ -14,10 +14,10 @@
  * - SUPABASE_SECRET_KEY
  */
 
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { createClient } from '@supabase/supabase-js';
-import { validateTwilioSignature, parseTwilioWebhook } from '$lib/server/tools/sms-notify.js';
-import { createSMSState } from '$lib/server/sms-state.js';
+import { validateTwilioSignature, parseTwilioWebhook } from '#lib/server/tools/sms-notify.ts';
+import { createSMSState } from '#lib/server/sms-state.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 
 export async function POST({ request, url }: RequestEvent): Promise<Response> {
