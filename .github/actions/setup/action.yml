@@ -1,0 +1,15 @@
+name: Set up
+description: Install pnpm, Node 24 and the locked dependencies. Check out the repository first.
+
+runs:
+  using: composite
+  steps:
+    # The version comes from "packageManager" in package.json.
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        # @sveltejs/package 4 needs 24.22 or newer.
+        node-version: ^24.22.0
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash

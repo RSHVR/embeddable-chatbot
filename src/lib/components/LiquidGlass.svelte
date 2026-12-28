@@ -1,13 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 
-	let {
-		children,
-		contrast = 'dark',
-		roundness = 32,
-		blur = 20,
-		opacity = 0.6
-	} = $props();
+	let { children, contrast = 'dark', roundness = 32, blur = 20, opacity = 0.6 } = $props();
 
 	let rootElement = $state();
 	let filterId = $state(`lg-dist-${Math.random().toString(36).substr(2, 9)}`);
@@ -23,12 +17,7 @@
 	});
 </script>
 
-<div
-	bind:this={rootElement}
-	class="liquid-glass-wrap"
-	class:dark={isDark}
-	class:light={!isDark}
->
+<div bind:this={rootElement} class="liquid-glass-wrap" class:dark={isDark} class:light={!isDark}>
 	<div class="glass-content">
 		{@render children()}
 	</div>
@@ -37,9 +26,21 @@
 
 <svg style="display: none; position: absolute; width: 0; height: 0;">
 	<filter id={filterId} x="0%" y="0%" width="100%" height="100%">
-		<feTurbulence type="fractalNoise" baseFrequency="0.01 0.01" numOctaves="2" seed="42" result="noise" />
+		<feTurbulence
+			type="fractalNoise"
+			baseFrequency="0.01 0.01"
+			numOctaves="2"
+			seed="42"
+			result="noise"
+		/>
 		<feGaussianBlur in="noise" stdDeviation="3" result="blurred" />
-		<feDisplacementMap in="SourceGraphic" in2="blurred" scale="80" xChannelSelector="R" yChannelSelector="G" />
+		<feDisplacementMap
+			in="SourceGraphic"
+			in2="blurred"
+			scale="80"
+			xChannelSelector="R"
+			yChannelSelector="G"
+		/>
 	</filter>
 </svg>
 

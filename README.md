@@ -30,14 +30,14 @@ npm install embeddable-chatbot
 
 ```svelte
 <script>
-  import { Chat } from 'embeddable-chatbot';
+	import { Chat } from 'embeddable-chatbot';
 </script>
 
 <Chat
-  mode="container"
-  apiEndpoint="/api/chat"
-  loadEndpoint="/api/chat/load"
-  videoSrc="/wave-background.mp4"
+	mode="container"
+	apiEndpoint="/api/chat"
+	loadEndpoint="/api/chat/load"
+	videoSrc="/wave-background.mp4"
 />
 ```
 
@@ -45,13 +45,10 @@ npm install embeddable-chatbot
 
 ```svelte
 <script>
-  import { ChatPopup } from 'embeddable-chatbot';
+	import { ChatPopup } from 'embeddable-chatbot';
 </script>
 
-<ChatPopup
-  apiEndpoint="/api/chat"
-  loadEndpoint="/api/chat/load"
-/>
+<ChatPopup apiEndpoint="/api/chat" loadEndpoint="/api/chat/load" />
 ```
 
 ## Server Setup
@@ -64,9 +61,11 @@ The package exports `createChatHandler` for SvelteKit API routes.
 import { createChatHandler } from 'embeddable-chatbot/server';
 
 const handler = createChatHandler({
-  apiKey: env.ANTHROPIC_API_KEY,
-  systemPrompt: 'You are a helpful assistant.',
-  onSave: async (sessionId, messages) => { /* save to DB */ }
+	apiKey: env.ANTHROPIC_API_KEY,
+	systemPrompt: 'You are a helpful assistant.',
+	onSave: async (sessionId, messages) => {
+		/* save to DB */
+	}
 });
 ```
 
@@ -74,13 +73,13 @@ const handler = createChatHandler({
 
 ### Handler Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `apiKey` | `string` | required | Anthropic API key |
-| `systemPrompt` | `string` | Generic prompt | System prompt for Claude |
-| `model` | `string` | `claude-sonnet-4-6` | Claude model |
-| `maxTokens` | `number` | `1024` | Max response tokens |
-| `onSave` | `function` | - | Callback to persist chat |
+| Option         | Type       | Default             | Description              |
+| -------------- | ---------- | ------------------- | ------------------------ |
+| `apiKey`       | `string`   | required            | Anthropic API key        |
+| `systemPrompt` | `string`   | Generic prompt      | System prompt for Claude |
+| `model`        | `string`   | `claude-sonnet-4-6` | Claude model             |
+| `maxTokens`    | `number`   | `1024`              | Max response tokens      |
+| `onSave`       | `function` | -                   | Callback to persist chat |
 
 ## Supabase Integration
 
@@ -164,54 +163,54 @@ $$;
 
 Complete working examples in the [`examples/`](examples/) directory:
 
-| File | Description |
-|------|-------------|
-| `supabase.ts` | Supabase client + chat save/load |
-| `rag.ts` | RAG retrieval with Cohere embed + rerank |
-| `embed-site-content.ts` | Script to embed your content |
-| `api-chat-server.ts` | Chat endpoint with RAG |
-| `api-chat-load-server.ts` | Chat history endpoint |
-| `chat-page.svelte` | Example chat page |
+| File                      | Description                              |
+| ------------------------- | ---------------------------------------- |
+| `supabase.ts`             | Supabase client + chat save/load         |
+| `rag.ts`                  | RAG retrieval with Cohere embed + rerank |
+| `embed-site-content.ts`   | Script to embed your content             |
+| `api-chat-server.ts`      | Chat endpoint with RAG                   |
+| `api-chat-load-server.ts` | Chat history endpoint                    |
+| `chat-page.svelte`        | Example chat page                        |
 
 ## Components
 
 ### `<Chat>`
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `mode` | `'container' \| 'popup'` | `'container'` | Display mode |
-| `apiEndpoint` | `string` | `'/api/chat'` | Chat API URL |
-| `loadEndpoint` | `string` | `''` | History load URL |
-| `welcomeText` | `string` | `"Hi! How can I help?"` | Initial message |
-| `placeholder` | `string` | `'Type a message...'` | Input placeholder |
-| `videoSrc` | `string` | - | Video background URL |
-| `videoPoster` | `string` | `''` | Video poster image |
-| `glassContrast` | `'dark' \| 'light'` | `'light'` | Glass color scheme |
-| `glassRoundness` | `number` | `24` | Border radius (px) |
-| `glassBlur` | `number` | `8` | Backdrop blur (px) |
-| `glassOpacity` | `number` | `0.3` | Background opacity |
+| Prop             | Type                     | Default                 | Description          |
+| ---------------- | ------------------------ | ----------------------- | -------------------- |
+| `mode`           | `'container' \| 'popup'` | `'container'`           | Display mode         |
+| `apiEndpoint`    | `string`                 | `'/api/chat'`           | Chat API URL         |
+| `loadEndpoint`   | `string`                 | `''`                    | History load URL     |
+| `welcomeText`    | `string`                 | `"Hi! How can I help?"` | Initial message      |
+| `placeholder`    | `string`                 | `'Type a message...'`   | Input placeholder    |
+| `videoSrc`       | `string`                 | -                       | Video background URL |
+| `videoPoster`    | `string`                 | `''`                    | Video poster image   |
+| `glassContrast`  | `'dark' \| 'light'`      | `'light'`               | Glass color scheme   |
+| `glassRoundness` | `number`                 | `24`                    | Border radius (px)   |
+| `glassBlur`      | `number`                 | `8`                     | Backdrop blur (px)   |
+| `glassOpacity`   | `number`                 | `0.3`                   | Background opacity   |
 
 ### `<ChatPopup>`
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `apiEndpoint` | `string` | `'/api/chat'` | Chat API URL |
-| `loadEndpoint` | `string` | `''` | History load URL |
-| `welcomeText` | `string` | `"Hi! How can I help?"` | Initial message |
-| `position` | `'bottom-right' \| 'bottom-left'` | `'bottom-right'` | Button position |
-| `headerTitle` | `string` | `'Chat'` | Header text |
-| `bodyBg` | `string` | `'transparent'` | Background (color/video) |
-| `buttonBg` | `string` | `'transparent'` | Toggle button bg |
-| `buttonIconColor` | `string` | `'#ffffff'` | Button icon color |
+| Prop              | Type                              | Default                 | Description              |
+| ----------------- | --------------------------------- | ----------------------- | ------------------------ |
+| `apiEndpoint`     | `string`                          | `'/api/chat'`           | Chat API URL             |
+| `loadEndpoint`    | `string`                          | `''`                    | History load URL         |
+| `welcomeText`     | `string`                          | `"Hi! How can I help?"` | Initial message          |
+| `position`        | `'bottom-right' \| 'bottom-left'` | `'bottom-right'`        | Button position          |
+| `headerTitle`     | `string`                          | `'Chat'`                | Header text              |
+| `bodyBg`          | `string`                          | `'transparent'`         | Background (color/video) |
+| `buttonBg`        | `string`                          | `'transparent'`         | Toggle button bg         |
+| `buttonIconColor` | `string`                          | `'#ffffff'`             | Button icon color        |
 
 ### `<LiquidGlass>`
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `contrast` | `'dark' \| 'light'` | `'dark'` | Color scheme |
-| `roundness` | `number` | `32` | Border radius (px) |
-| `blur` | `number` | `20` | Backdrop blur (px) |
-| `opacity` | `number` | `0.6` | Background opacity |
+| Prop        | Type                | Default  | Description        |
+| ----------- | ------------------- | -------- | ------------------ |
+| `contrast`  | `'dark' \| 'light'` | `'dark'` | Color scheme       |
+| `roundness` | `number`            | `32`     | Border radius (px) |
+| `blur`      | `number`            | `20`     | Backdrop blur (px) |
+| `opacity`   | `number`            | `0.6`    | Background opacity |
 
 ## Environment Variables
 
@@ -228,16 +227,16 @@ Use `$env/dynamic/private` for Cloudflare Workers compatibility.
 
 ```typescript
 interface ChatMessage {
-  sender: 'user' | 'bot';
-  text: string;
+	sender: 'user' | 'bot';
+	text: string;
 }
 
 interface ChatHandlerOptions {
-  apiKey: string;
-  systemPrompt?: string;
-  model?: string;
-  maxTokens?: number;
-  onSave?: (sessionId: string, history: ChatMessage[]) => Promise<void>;
+	apiKey: string;
+	systemPrompt?: string;
+	model?: string;
+	maxTokens?: number;
+	onSave?: (sessionId: string, history: ChatMessage[]) => Promise<void>;
 }
 ```
 

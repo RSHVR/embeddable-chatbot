@@ -37,7 +37,12 @@
 import { env } from '$env/dynamic/private';
 import { createClient } from '@supabase/supabase-js';
 import { createChatHandler, type ToolExecutionResult } from 'embeddable-chatbot/server';
-import { smsNotifyOwnerTool, executeSMSTool, type SMSToolInput, type TwilioConfig } from '$lib/server/tools/sms-notify';
+import {
+	smsNotifyOwnerTool,
+	executeSMSTool,
+	type SMSToolInput,
+	type TwilioConfig
+} from '$lib/server/tools/sms-notify';
 import { createSMSState } from '$lib/server/sms-state';
 import type { RequestHandler } from './$types';
 
@@ -119,7 +124,8 @@ export const POST: RequestHandler = async ({ request }) => {
 		if (toolName === 'notify_owner_sms') {
 			if (!twilioConfigured) {
 				return {
-					result: 'SMS notifications are not configured. Please ask the user for their contact information instead.'
+					result:
+						'SMS notifications are not configured. Please ask the user for their contact information instead.'
 				};
 			}
 
@@ -158,14 +164,18 @@ export const POST: RequestHandler = async ({ request }) => {
 	}
 
 	// Save chat function
-	async function saveChat(sessionId: string, messages: Array<{ sender: 'user' | 'bot'; text: string }>) {
-		const { error } = await supabase
-			.from('chats')
-			.upsert({
+	async function saveChat(
+		sessionId: string,
+		messages: Array<{ sender: 'user' | 'bot'; text: string }>
+	) {
+		const { error } = await supabase.from('chats').upsert(
+			{
 				session_id: sessionId,
 				messages: messages,
 				updated_at: new Date().toISOString()
-			}, { onConflict: 'session_id' });
+			},
+			{ onConflict: 'session_id' }
+		);
 
 		if (error) {
 			console.error('Error saving chat:', error);

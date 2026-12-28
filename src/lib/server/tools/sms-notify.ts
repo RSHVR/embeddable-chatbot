@@ -57,7 +57,10 @@ export interface TwilioConfig {
 /**
  * Send an SMS via Twilio REST API (no SDK dependency)
  */
-export async function sendSMS(config: TwilioConfig, message: string): Promise<{ success: boolean; sid?: string; error?: string }> {
+export async function sendSMS(
+	config: TwilioConfig,
+	message: string
+): Promise<{ success: boolean; sid?: string; error?: string }> {
 	const { accountSid, authToken, fromNumber, toNumber } = config;
 
 	const url = `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`;
@@ -104,10 +107,7 @@ export async function sendSMS(config: TwilioConfig, message: string): Promise<{ 
 /**
  * Execute the SMS notify tool
  */
-export async function executeSMSTool(
-	input: SMSToolInput,
-	config: TwilioConfig
-): Promise<string> {
+export async function executeSMSTool(input: SMSToolInput, config: TwilioConfig): Promise<string> {
 	const { message, context_summary } = input;
 
 	// Format message with context if provided

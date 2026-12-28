@@ -1,0 +1,6 @@
+docs/
+dist/
+static/
+.svelte-kit/
+pnpm-lock.yaml
+tests/hosts/*/pnpm-lock.yaml
