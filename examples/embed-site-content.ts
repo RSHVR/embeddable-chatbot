@@ -134,10 +134,7 @@ function chunkContent(pages: SiteContent[]): Chunk[] {
 /**
  * Generate embeddings using Cohere embed-v4.0
  */
-async function generateEmbeddings(
-	cohere: CohereClient,
-	texts: string[]
-): Promise<number[][]> {
+async function generateEmbeddings(cohere: CohereClient, texts: string[]): Promise<number[][]> {
 	const response = await cohere.v2.embed({
 		texts,
 		model: 'embed-v4.0',
@@ -181,7 +178,9 @@ async function embedSiteContent() {
 		const batch = chunks.slice(i, i + BATCH_SIZE);
 		const batchTexts = batch.map((c) => c.content);
 
-		console.log(`  Processing batch ${Math.floor(i / BATCH_SIZE) + 1}/${Math.ceil(chunks.length / BATCH_SIZE)}...`);
+		console.log(
+			`  Processing batch ${Math.floor(i / BATCH_SIZE) + 1}/${Math.ceil(chunks.length / BATCH_SIZE)}...`
+		);
 		const batchEmbeddings = await generateEmbeddings(cohere, batchTexts);
 		embeddings.push(...batchEmbeddings);
 
@@ -222,7 +221,9 @@ async function embedSiteContent() {
 			throw new Error(`Failed to insert embeddings: ${insertError.message}`);
 		}
 
-		console.log(`  Inserted ${Math.min(i + insertBatchSize, records.length)}/${records.length} records`);
+		console.log(
+			`  Inserted ${Math.min(i + insertBatchSize, records.length)}/${records.length} records`
+		);
 	}
 
 	console.log('\nEmbedding complete!');

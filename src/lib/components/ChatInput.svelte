@@ -1,7 +1,7 @@
 <script>
 	let {
 		onSend = () => {},
-		placeholder = "Type a message...",
+		placeholder = 'Type a message...',
 		disabled = false,
 		textColor = '#ffffff',
 		iconColor = '#007AFF'
@@ -76,8 +76,8 @@
 	/>
 	<button type="submit" disabled={!inputValue.trim() || disabled}>
 		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={iconColor} stroke-width="2">
-			<path d="M22 2L11 13" stroke-linecap="round" stroke-linejoin="round"/>
-			<path d="M22 2L15 22L11 13L2 9L22 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+			<path d="M22 2L11 13" stroke-linecap="round" stroke-linejoin="round" />
+			<path d="M22 2L15 22L11 13L2 9L22 2Z" stroke-linecap="round" stroke-linejoin="round" />
 		</svg>
 	</button>
 </form>

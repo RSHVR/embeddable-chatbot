@@ -1,5 +1,11 @@
 import type Anthropic from '@anthropic-ai/sdk';
-import type { Tool, MessageParam, ContentBlock, ToolUseBlock, ToolResultBlockParam } from '@anthropic-ai/sdk/resources/messages';
+import type {
+	Tool,
+	MessageParam,
+	ContentBlock,
+	ToolUseBlock,
+	ToolResultBlockParam
+} from '@anthropic-ai/sdk/resources/messages';
 
 export interface ChatMessage {
 	sender: 'user' | 'bot';

@@ -110,14 +110,14 @@
 	}
 
 	.message.bot .bubble {
-		background: #E5E5EA;
+		background: #e5e5ea;
 		color: #000000;
 		border-bottom-left-radius: 4px;
 	}
 
 	.message.user .bubble {
-		background: #007AFF;
-		color: #FFFFFF;
+		background: #007aff;
+		color: #ffffff;
 		border-bottom-right-radius: 4px;
 	}
 

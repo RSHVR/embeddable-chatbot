@@ -8,7 +8,10 @@
 
 	<div class="content">
 		<p>This is a sample page with some content. The chat popup floats over everything.</p>
-		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+		<p>
+			Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+			labore et dolore magna aliqua.
+		</p>
 	</div>
 </div>
 

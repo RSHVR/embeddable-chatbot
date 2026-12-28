@@ -80,7 +80,9 @@ export async function POST({ request, url }: RequestEvent): Promise<Response> {
 		// Update with the reply
 		await smsState.updateSMSReply(pendingSMS.id, body);
 
-		console.log(`SMS reply received for session ${pendingSMS.session_id}: ${body.substring(0, 50)}...`);
+		console.log(
+			`SMS reply received for session ${pendingSMS.session_id}: ${body.substring(0, 50)}...`
+		);
 
 		// Return TwiML response (optional confirmation)
 		return new Response(twimlResponse('Reply received, thanks!'), {

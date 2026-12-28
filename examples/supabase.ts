@@ -26,16 +26,14 @@ export interface ChatMessage {
 }
 
 export async function saveChat(sessionId: string, messages: ChatMessage[]): Promise<void> {
-	const { error } = await getSupabase()
-		.from('chats')
-		.upsert(
-			{
-				session_id: sessionId,
-				messages: messages,
-				updated_at: new Date().toISOString()
-			},
-			{ onConflict: 'session_id' }
-		);
+	const { error } = await getSupabase().from('chats').upsert(
+		{
+			session_id: sessionId,
+			messages: messages,
+			updated_at: new Date().toISOString()
+		},
+		{ onConflict: 'session_id' }
+	);
 
 	if (error) {
 		console.error('Error saving chat:', error);
