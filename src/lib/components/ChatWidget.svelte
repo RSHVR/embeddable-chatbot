@@ -17,7 +17,7 @@
 <div class="chat-widget">
 	<div class="messages-container" bind:this={messagesContainer}>
 		<div class="messages-list">
-			{#each messages as message}
+			{#each messages as message, i (i)}
 				{#if !(message.sender === 'bot' && !message.text)}
 					<div class="message {message.sender}">
 						<div class="bubble">{message.text || '...'}</div>

@@ -1,0 +1,5 @@
+# This file also makes the fixture its own workspace, apart from the repository root.
+allowBuilds:
+  esbuild: true
+  # Only the local Workers runtime needs this script. The build does not.
+  workerd: false
