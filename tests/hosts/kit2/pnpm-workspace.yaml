@@ -3,3 +3,8 @@ allowBuilds:
   esbuild: true
   # Only the local Workers runtime needs this script. The build does not.
   workerd: false
+
+# Pins the version of the library's dependency without declaring it here. If the
+# fixture declared it, the build would pass when the library does not.
+overrides:
+  '@anthropic-ai/sdk': 1.25.0

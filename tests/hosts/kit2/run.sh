@@ -4,8 +4,9 @@
 # The hash of the tarball changes with each build, so a lockfile cannot hold it.
 # This script copies the fixture to a temporary folder, installs the locked
 # dependencies there, then adds the tarball. The git tree does not change.
-# Keep each dependency of the library in the fixture's package.json, so that the
-# lockfile holds its version too.
+# Do not declare a dependency of the library in the fixture's package.json. Pin
+# its version with "overrides" in pnpm-workspace.yaml instead.
+# The lockfile does not hold the packages that such a dependency installs.
 set -eu
 
 fixture=$(cd "$(dirname "$0")" && pwd)

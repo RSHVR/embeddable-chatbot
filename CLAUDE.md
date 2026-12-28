@@ -6,7 +6,7 @@ A Svelte component library: a Claude chatbot that a site embeds, with its server
 
 - `pnpm check`, `pnpm test`, `pnpm lint`: run all three before each commit. You can run them at the same time.
 - `pnpm format`: correct the formatting.
-- `pnpm package`: build the library into `dist/`. `pnpm exec publint` examines the package.
+- `pnpm package`: build the library into `dist/`. `pnpm exec publint --strict` examines the package.
 - `ANTHROPIC_API_KEY=dummy pnpm build`: build the demo.
 - `tests/hosts/kit2/run.sh`: build a SvelteKit 2 host against the packed library.
 

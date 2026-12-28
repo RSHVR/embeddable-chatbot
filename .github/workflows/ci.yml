@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A push to main must finish, so that each commit on main has a result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -56,7 +57,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm package
-      - run: pnpm exec publint
+      - run: pnpm exec publint --strict
       - name: Build the demo
         run: pnpm build
         env:
