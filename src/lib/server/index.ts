@@ -56,7 +56,7 @@ Guidelines:
 - If you don't know something, be honest about it
 - Ask clarifying questions when needed`;
 
-const DEFAULT_MODEL = 'claude-sonnet-4-5-20250929';
+const DEFAULT_MODEL = 'claude-sonnet-4-6';
 
 /**
  * Sleep helper for polling
